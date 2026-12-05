@@ -51,6 +51,24 @@ With `node server.js` running:
 - <http://localhost:3002/blink> — blinks the Arduino's onboard LED (checks the board is connected).
 - <http://localhost:3002/light> — flashes the kiosk light.
 
+## Kiosk install (Electron app, Windows 10 or 11)
+
+The kiosk screen runs as an Electron app, and the PC is locked down so visitors only see that screen. The Arduino API (`node server.js`) stays a separate process, started at boot by a scheduled task.
+
+Full instructions, day-to-day tasks and troubleshooting: **[Kiosk install guide](docs/kiosk-install-guide.md)**. In short:
+
+1. [Check the PC](docs/kiosk-install-guide.md#1-check-the-pc): Windows 10 Pro, Enterprise or Education (1809 or later), or Windows 11.
+2. [Build the app](docs/kiosk-install-guide.md#2-build-the-app): `npm run dist:win`.
+3. [Copy the app](docs/kiosk-install-guide.md#3-copy-the-app-to-the-pc): `dist/win-unpacked` to `C:\Program Files\Ticket Kiosk`.
+4. [Set up the scheduled tasks](docs/kiosk-install-guide.md#4-set-up-the-scheduled-tasks): keep the `node server.js` task, disable the old `serve` and Chrome tasks.
+5. [Lock the PC down](docs/kiosk-install-guide.md#5-lock-the-pc-down): run `scripts\setup-kiosk.ps1` as SYSTEM, then restart.
+6. [Turn off popups](docs/kiosk-install-guide.md#6-turn-off-popups-in-the-kiosk-account): run `scripts\kiosk-user-settings.ps1` with the kiosk account signed out, then restart.
+7. [Check it works](docs/kiosk-install-guide.md#7-check-it-works).
+
+Staff exit: Ctrl+Alt+Del, sign out. To undo the lockdown, see [Remove the lockdown](docs/kiosk-install-guide.md#remove-the-lockdown).
+
+For development, `npm run electron` runs the app in a window against the current `build/` folder (run `npm run build` first), and `node electron/main.js` self-checks its file serving.
+
 ## Running in your local docker
 
 `docker build -t interimaginary:kiosk .`
